@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Új felmérés</h2>
+
+<div id="wizard-content">
+  <form 
+      hx-post="/api/surveys/step"
+      hx-target="#wizard-content"
+      hx-swap="innerHTML"
+      hx-trigger="submit"
+      onsubmit="return false;">  <!-- megelőzi a teljes reloadot -->
+
+    <label>Belmagasság (m):</label>
+    <input type="number" step="0.01" name="height_m" required>
+    <button type="submit">Tovább</button>
+
+  </form>
+</div>
+
+{% endblock %}
